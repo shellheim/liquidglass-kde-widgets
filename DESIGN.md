@@ -21,13 +21,13 @@ style. When in doubt, match Apple's version: layout, hierarchy, type, spacing an
 
 Every widget must look right in all of these combinations, which the user picks in Appearance:
 
-| `styleMode` | `appearance` | Result |
-|---|---|---|
-| 0 Glass | 0 Dark | Dark-tinted glass, white content (the default look) |
-| 0 Glass | 1 Light | Light-tinted glass, dark content |
-| 1 Solid | 0 Dark | Opaque dark background, white content |
-| 1 Solid | 1 Light | Opaque light background, dark content |
-| either | 2 Follow system | Resolves to Dark or Light from the Plasma color scheme |
+| `styleMode` | `appearance`    | Result                                                 |
+| ----------- | --------------- | ------------------------------------------------------ |
+| 0 Glass     | 0 Dark          | Dark-tinted glass, white content (the default look)    |
+| 0 Glass     | 1 Light         | Light-tinted glass, dark content                       |
+| 1 Solid     | 0 Dark          | Opaque dark background, white content                  |
+| 1 Solid     | 1 Light         | Opaque light background, dark content                  |
+| either      | 2 Follow system | Resolves to Dark or Light from the Plasma color scheme |
 
 Screenshot all of them before opening a PR. The fallback path (flat tinted rectangle used in
 panels and `plasmoidviewer`) must also stay legible.
@@ -46,12 +46,14 @@ MacOSColors {
 ```
 
 Rules:
+
 - **Never hardcode a color** in widget code, and never branch on `colors.isGlass` /
   `colors.isLight` / `colors.glassIsLight` inline to pick one. If you need a color that doesn't
   exist, add a semantic token to `MacOSColors.qml` and resolve the mode logic there.
 - Name tokens by role (`cardBackground`, `countdownText`), not by value (`white50`).
 
 ### Mode axes
+
 - `styleMode`: 0 = Glass (translucent shader), 1 = Solid (opaque).
 - `appearance`: 0 = Dark, 1 = Light, 2 = Follow system.
 - `isGlass` / `isSolid`: derived booleans.
@@ -62,6 +64,7 @@ Rules:
 - `effectiveLight`: whether content should be dark (light mode in either style).
 
 ### Core palette (solid mode, adapts light/dark)
+
 - `background`, `surface`, `surfaceAlt`: fill colors.
 - `labelPrimary` / `labelSecondary` / `labelTertiary` / `labelQuaternary`: text hierarchy.
 - `separator`: divider lines.
@@ -69,6 +72,7 @@ Rules:
 - `accent` (`#0a84ff`), `accentRed`: system accents.
 
 ### Glass-aware tokens (use these in widgets)
+
 - `foreground`: main content color. White on dark glass, near-black on light glass, and
   `solidForeground` in solid.
 - `glassTint`, `glassTintAlpha`, `glassFallbackOpacity`: passed straight to `LiquidGlass`.
@@ -83,17 +87,33 @@ Rules:
   flower in glass, placeholder text opacity).
 
 ### Card tokens
+
 - `cardBackground`: white on dark modes, black on light modes (light solid or light glass).
 - `cardBackgroundOpacity`: resting opacity (0.10 dark, 0.08 light).
 - `cardHoverOpacity`: hovered (0.17 dark, 0.14 light).
 - `cardPressOpacity`: pressed (0.22 dark, 0.20 light).
 
 ### Action tokens (timer and similar buttons)
+
 - `countdownText`: white on dark glass, orange `#FF8B00` otherwise.
 - `actionGreen` / `actionOrange`: icon colors for solid-mode buttons.
 - `actionGreenBg` / `actionOrangeBg`: button background (solid fill in glass, tinted in solid).
 - `buttonIcon`: neutral/cancel button icon color.
 - `cancelButtonBg`: neutral/cancel button background.
+
+### System Monitor tokens
+
+The System Monitor widget uses semantic tokens from `MacOSColors.qml`.
+Do not define colours directly in `main.qml`, `Metric.qml`, or `Sparkline.qml`.
+
+| Token                      | Purpose                                                         |
+| -------------------------- | --------------------------------------------------------------- |
+| `systemMonitorCpuGraph`    | CPU usage graph line and area fill                              |
+| `systemMonitorMemoryGraph` | RAM usage graph line and area fill                              |
+| `systemMonitorIconSet`     | Selects the appropriate icon variant for the current appearance |
+| `foreground`               | All metric values, labels, details, and primary widget text     |
+| `separator`                | Dividers between sections and metrics                           |
+| `actionGreen`              | Storage progress bar fill only                                  |
 
 ## Typography
 

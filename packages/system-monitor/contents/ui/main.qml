@@ -25,28 +25,80 @@ PlasmoidItem {
     }
     Plasmoid.contextualActions: commonActions.list
 
-    Sensors.Sensor { id: cpuUsage;  sensorId: "cpu/all/usage"; updateRateLimit: root.sampleInterval }
-    Sensors.Sensor { id: cpuFreq;   sensorId: "cpu/all/averageFrequency"; updateRateLimit: root.sampleInterval }
-    Sensors.Sensor { id: cpuTemp;   sensorId: "cpu/all/maximumTemperature"; updateRateLimit: root.sampleInterval }
-    Sensors.Sensor { id: gpuTemp;   sensorId: "gpu/gpu0/temperature"; updateRateLimit: root.sampleInterval }
-    Sensors.Sensor { id: gpuFreq;   sensorId: "gpu/gpu0/coreFrequency"; updateRateLimit: root.sampleInterval }
-    Sensors.Sensor { id: ramUsed;   sensorId: "memory/physical/used"; updateRateLimit: root.sampleInterval }
-    Sensors.Sensor { id: ramTotal;  sensorId: "memory/physical/total"; updateRateLimit: 5000 }
-    Sensors.Sensor { id: diskUsed;  sensorId: "disk/all/used"; updateRateLimit: 10000 }
-    Sensors.Sensor { id: diskTotal; sensorId: "disk/all/total"; updateRateLimit: 10000 }
+    Sensors.Sensor {
+        id: cpuUsage
+        sensorId: "cpu/all/usage"
+        updateRateLimit: 1000
+    }
+    Sensors.Sensor {
+        id: cpuFreq
+        sensorId: "cpu/all/averageFrequency"
+        updateRateLimit: 1000
+    }
+    Sensors.Sensor {
+        id: cpuTemp
+        sensorId: "cpu/all/maximumTemperature"
+        updateRateLimit: 1000
+    }
+    Sensors.Sensor {
+        id: gpuTemp
+        sensorId: "gpu/gpu0/temperature"
+        updateRateLimit: 1000
+    }
+    Sensors.Sensor {
+        id: gpuFreq
+        sensorId: "gpu/gpu0/coreFrequency"
+        updateRateLimit: 1000
+    }
+    Sensors.Sensor {
+        id: ramUsed
+        sensorId: "memory/physical/used"
+        updateRateLimit: 1000
+    }
+    Sensors.Sensor {
+        id: ramTotal
+        sensorId: "memory/physical/total"
+        updateRateLimit: 5000
+    }
+    Sensors.Sensor {
+        id: diskUsed
+        sensorId: "disk/all/used"
+        updateRateLimit: 10000
+    }
+    Sensors.Sensor {
+        id: diskTotal
+        sensorId: "disk/all/total"
+        updateRateLimit: 10000
+    }
 
     function percent(used, total) {
-	    return Number(total) > 0 && isFinite(Number(used)) ? Number(used) / Number(total) * 100 : null;
+        return Number(total) > 0 && isFinite(Number(used)) ? Number(used) / Number(total) * 100 : null;
     }
 
     // Same shape the UI already reads. Frequencies: MHz -> GHz.
     readonly property var stats: ({
-        cpu: { usage: cpuUsage.value, frequency: cpuFreq.value / 1000 },
-        gpu: { frequency: gpuFreq.value / 1000 },
-        temperature: { cpu: cpuTemp.value, gpu: gpuTemp.value },
-       memory: { used: ramUsed.value, total: ramTotal.value, percent: percent(ramUsed.value, ramTotal.value) },
-        disk: { used: diskUsed.value, total: diskTotal.value, percent: percent(diskUsed.value, diskTotal.value) }
-    })
+            cpu: {
+                usage: cpuUsage.value,
+                frequency: cpuFreq.value / 1000
+            },
+            gpu: {
+                frequency: gpuFreq.value / 1000
+            },
+            temperature: {
+                cpu: cpuTemp.value,
+                gpu: gpuTemp.value
+            },
+            memory: {
+                used: ramUsed.value,
+                total: ramTotal.value,
+                percent: percent(ramUsed.value, ramTotal.value)
+            },
+            disk: {
+                used: diskUsed.value,
+                total: diskTotal.value,
+                percent: percent(diskUsed.value, diskTotal.value)
+            }
+        })
 
     function appendSample(source, value) {
         let a = source.slice();
@@ -63,13 +115,13 @@ PlasmoidItem {
     }
 
     Timer {
-        interval: root.sampleInterval
+        interval: 1000
         running: true
         repeat: true
         onTriggered: {
             root.cpuHistory = root.appendSample(root.cpuHistory, root.stats.cpu.usage);
             root.ramHistory = root.appendSample(root.ramHistory, root.stats.memory.percent);
-    	}    
+        }
     }
 
     fullRepresentation: Item {
@@ -147,7 +199,7 @@ PlasmoidItem {
                             Text {
                                 text: i18n("CPU Usage")
                                 color: colors.foreground
-                                opacity: 0.65
+                                opacity: colors.systemMonitorSecondaryTextOpacity
                                 font.pixelSize: 13 * full.s
                             }
                             Text {
@@ -161,12 +213,12 @@ PlasmoidItem {
                         Layout.minimumWidth: 0
                         clip: true
                         Layout.fillWidth: true
-			Layout.fillHeight: true
-			Layout.minimumHeight: 64 * full.s
-			values: root.cpuHistory
-			lineColor: colors.systemMonitorCpuGraph
-			fillColor: Qt.rgba(colors.systemMonitorCpuGraph.r,colors.systemMonitorCpuGraph.g,colors.systemMonitorCpuGraph.b,0.35)
-			area: true
+                        Layout.fillHeight: true
+                        Layout.minimumHeight: 64 * full.s
+                        values: root.cpuHistory
+                        lineColor: colors.systemMonitorCpuGraph
+                        fillColor: Qt.rgba(colors.systemMonitorCpuGraph.r, colors.systemMonitorCpuGraph.g, colors.systemMonitorCpuGraph.b, colors.systemMonitorGraphFillOpacity)
+                        area: true
                     }
                 }
                 Rectangle {
@@ -186,43 +238,49 @@ PlasmoidItem {
                             iconSet: colors.systemMonitorIconSet
                             iconSize: 40 * full.s
                         }
+
                         ColumnLayout {
                             spacing: 0
+
                             Text {
                                 text: i18n("RAM Usage")
                                 color: colors.foreground
-                                opacity: 0.65
+                                opacity: colors.systemMonitorSecondaryTextOpacity
                                 font.pixelSize: 13 * full.s
                             }
-                            Text {
-                                text: i18nc("memory size in gibibytes", "%1 GiB", gib(root.stats.memory ? root.stats.memory.used : null))
-                                color: colors.foreground
-                                font.pixelSize: 23 * full.s
-                            }
-                            Text {
-                                text: i18n("of %1 GiB", gib(root.stats.memory ? root.stats.memory.total : null))
-                                color: colors.foreground
-                                opacity: 0.65
-                                font.pixelSize: 11 * full.s
+
+                            RowLayout {
+                                spacing: 4 * full.s
+
+                                Text {
+                                    text: gib(root.stats.memory ? root.stats.memory.used : null)
+                                    color: colors.foreground
+                                    font.pixelSize: 23 * full.s
+                                    font.weight: Font.Medium
+                                    Layout.alignment: Qt.AlignBaseline
+                                }
+
+                                Text {
+                                    text: i18nc("memory size in gibibytes", "GiB / %1 GiB", gib(root.stats.memory ? root.stats.memory.total : null))
+                                    color: colors.foreground
+                                    opacity: colors.systemMonitorSecondaryTextOpacity
+                                    font.pixelSize: 14 * full.s
+                                    Layout.alignment: Qt.AlignBaseline
+                                }
                             }
                         }
                     }
                     Sparkline {
                         Layout.minimumWidth: 0
-			clip: true
-			Layout.fillWidth: true
-			Layout.fillHeight: true
-			Layout.minimumHeight: 64 * full.s
-			values: root.ramHistory
-			lineColor: colors.systemMonitorMemoryGraph
-			fillColor: Qt.rgba(
-				colors.systemMonitorMemoryGraph.r,
-				colors.systemMonitorMemoryGraph.g,
-				colors.systemMonitorMemoryGraph.b,
-				0.35
-			)
-			area: true
-		}
+                        clip: true
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        Layout.minimumHeight: 64 * full.s
+                        values: root.ramHistory
+                        lineColor: colors.systemMonitorMemoryGraph
+                        fillColor: Qt.rgba(colors.systemMonitorMemoryGraph.r, colors.systemMonitorMemoryGraph.g, colors.systemMonitorMemoryGraph.b, colors.systemMonitorGraphFillOpacity)
+                        area: true
+                    }
                 }
             }
             Rectangle {
@@ -275,15 +333,15 @@ PlasmoidItem {
                     Layout.minimumWidth: 0
                     s: full.s
                     iconName: "disk"
-		    iconSet: colors.systemMonitorIconSet
-		    title: i18n("Storage")
+                    iconSet: colors.systemMonitorIconSet
+                    title: i18n("Storage")
                     value: root.stats.disk ? i18nc("percentage", "%1%", fmt(root.stats.disk.percent, 0)) : "—"
                     detail: root.stats.disk ? i18n("%1 / %2 GiB", gib(root.stats.disk.used), gib(root.stats.disk.total)) : ""
                     foreground: colors.foreground
                     showBar: true
-		    progress: root.stats.disk ? root.stats.disk.percent / 100 : 0
-		    progressColor: colors.actionGreen
-	    }
+                    progress: root.stats.disk ? root.stats.disk.percent / 100 : 0
+                    progressColor: colors.actionGreen
+                }
             }
 
             Rectangle {

@@ -1,0 +1,21 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Shellheim",
+        "Email": "shellheim@proton.me"
+      }
+    ],
+    "Category": "System Information",
+    "Description": "A macOS styled, liquid-glass system monitor for KDE Plasma 6.",
+    "EnabledByDefault": true,
+    "Icon": "utilities-system-monitor",
+    "Id": "com.jaxparrow07.macoswidgets.system-monitor",
+    "License": "GPL-3.0",
+    "Name": "Liquid Glass System Monitor",
+    "Version": "1.0",
+    "Website": "https://github.com/jaxparrow07/liquidglass-kde-widgets"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -4,7 +4,7 @@ Item {
     id: iconItem
 
     property string iconName: "monitor"
-    property string iconSet: "default"
+    property string iconSet: colors.systemMonitorIconSet
     property real iconSize: 28
 
     implicitWidth: iconSize

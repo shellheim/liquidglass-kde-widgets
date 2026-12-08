@@ -44,7 +44,7 @@ ColumnLayout {
 				elide: Text.ElideRight
 				text: root.title
 				color: root.foreground
-				opacity: 0.62
+				opacity: colors.systemMonitorSecondaryTextOpacity
 				font.pixelSize: 16 * root.s
 			}
 			Text {
@@ -53,7 +53,7 @@ ColumnLayout {
 				elide: Text.ElideRight
 				text: root.detail
 				color: root.foreground
-				opacity: 0.55
+				opacity: colors.systemMonitorTertiaryTextOpacity
 				font.pixelSize: 9 * root.s
 			}
 		}
@@ -68,7 +68,7 @@ ColumnLayout {
 			root.progressColor.r,
 			root.progressColor.g,
 			root.progressColor.b,
-			0.18
+			colors.systemMonitorProgressTrackOpacity
 		)
 
 		Rectangle {

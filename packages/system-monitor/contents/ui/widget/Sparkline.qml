@@ -4,7 +4,7 @@ Canvas {
     id: root
     property var values: []
     required property color lineColor
-    required property color fillColor 
+    required property color fillColor
     property bool area: false
     property real lineWidth: 2.5
 

@@ -105,15 +105,20 @@ Rules:
 
 The System Monitor widget uses semantic tokens from `MacOSColors.qml`.
 Do not define colours directly in `main.qml`, `Metric.qml`, or `Sparkline.qml`.
+Add these four rows to the table:
 
-| Token                      | Purpose                                                         |
-| -------------------------- | --------------------------------------------------------------- |
-| `systemMonitorCpuGraph`    | CPU usage graph line and area fill                              |
-| `systemMonitorMemoryGraph` | RAM usage graph line and area fill                              |
-| `systemMonitorIconSet`     | Selects the appropriate icon variant for the current appearance |
-| `foreground`               | All metric values, labels, details, and primary widget text     |
-| `separator`                | Dividers between sections and metrics                           |
-| `actionGreen`              | Storage progress bar fill only                                  |
+| Token                               | Purpose                                                         |
+| ----------------------------------- | --------------------------------------------------------------- |
+| `systemMonitorCpuGraph`             | CPU usage graph line and area fill                              |
+| `systemMonitorMemoryGraph`          | RAM usage graph line and area fill                              |
+| `systemMonitorIconSet`              | Selects the appropriate icon variant for the current appearance |
+| `systemMonitorSecondaryTextOpacity` | Opacity for secondary metric labels and supporting text         |
+| `systemMonitorTertiaryTextOpacity`  | Opacity for tertiary or less prominent details                  |
+| `systemMonitorGraphFillOpacity`     | Opacity for the filled area beneath CPU and RAM graph lines     |
+| `systemMonitorProgressTrackOpacity` | Opacity for the background track behind storage progress        |
+| `foreground`                        | All metric values, labels, details, and primary widget text     |
+| `separator`                         | Dividers between sections and metrics                           |
+| `actionGreen`                       | Storage progress bar fill only                                  |
 
 ## Typography
 

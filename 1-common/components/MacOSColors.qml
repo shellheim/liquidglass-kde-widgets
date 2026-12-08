@@ -175,6 +175,12 @@ QtObject {
     readonly property color systemMonitorCpuGraph: accent
     readonly property color systemMonitorMemoryGraph: Qt.rgba(0.65, 0.38, 0.91, 1.0)
 
+    // System Monitor opacity tokens
+    readonly property real systemMonitorSecondaryTextOpacity: 0.65
+    readonly property real systemMonitorTertiaryTextOpacity: 0.55
+    readonly property real systemMonitorGraphFillOpacity: 0.35
+    readonly property real systemMonitorProgressTrackOpacity: 0.18
+
     // ── Weather tokens ────────────────────────────────────────────────
     property string weatherGradientCategory: "clear"
 
@@ -216,7 +222,8 @@ QtObject {
 
     readonly property color weatherForeground: "#ffffff"
     readonly property string weatherIconSet: isGlass ? (glassIsLight ? "mono-dark" : "mono-light") : "default"
-    readonly property string systemMonitorIconSet: isGlass ? (glassIsLight ? "mono-dark" : "mono-light") : "default"
+    // system monitor icons
+    readonly property string systemMonitorIconSet: isGlass ? (glassIsLight ? "mono-dark" : "mono-light") : (isLight? "mono-dark" : "mono-light")
     readonly property color weatherSeparator: isGlass ? Qt.rgba(1, 1, 1, 0.15) : Qt.rgba(1, 1, 1, 0.20)
     readonly property color weatherRangeBarBg: isGlass ? Qt.rgba(1, 1, 1, 0.12) : Qt.rgba(1, 1, 1, 0.15)
     readonly property color weatherRangeBarFill: isGlass ? Qt.rgba(1, 1, 1, 0.50) : Qt.rgba(1, 1, 1, 0.60)
